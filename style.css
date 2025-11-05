@@ -1,0 +1,65 @@
+/* color tokens */
+:root{
+  --card-bg: #ffffff;
+  --card-border: #e9ecef;
+  --completed-border: #198754;
+}
+
+/* dark theme tweaks */
+body.dark{
+  background:#0b1220;
+  color:#d8e1ef;
+}
+body.dark .card{
+  background:#2f5ca4;
+  border-color:#172033;
+  color:#d8e1ef;
+}
+
+/* entry animation for cards */
+.task-enter{
+  transform: translateY(-6px);
+  opacity:0;
+  transition: all .28s ease;
+}
+.task-enter.show{
+  transform:none;
+  opacity:1;
+}
+
+/* fade-out helper when removing card */
+.task-fade-out{
+  opacity:1;
+  transform:scale(.98);
+  transition: all .28s ease;
+}
+.task-fade-out.removing{
+  opacity:0;
+  transform:scale(.9);
+  height:0;
+  margin:0;
+  padding:0;
+}
+
+/* completed badge look */
+.completed-badge{
+  background:var(--completed-border);
+  color:rgb(255, 247, 247);
+}
+
+/* visual indicators for time sensitivity */
+.due-soon{
+  border-left:4px solid #ffc107;
+}
+.overdue{
+  border-left:4px solid #dc3545;
+}
+
+/* small animation for hover actions */
+.card .action-btn{transition: transform .12s ease}
+.card .action-btn:hover{transform:translateY(-2px)}
+
+/* responsive tweak for controls row on tiny screens */
+@media (max-width:575px){
+  .controls-row .col-auto{flex:0 0 100%; max-width:100%}
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager Dashboard</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light py-3 shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Taskify</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item me-2">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="themeToggle">
+              <label class="form-check-label small" for="themeToggle">Dark</label>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="row g-4">
+      <!-- Task input -->
+      <div class="col-12 col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Add New Task</h5>
+            <form id="taskForm" class="row g-2">
+              <div class="col-12">
+                <label class="form-label small">Task Title</label>
+                <input id="taskTitle" class="form-control" required maxlength="100" placeholder="Ex: Prepare meeting notes">
+              </div>
+              <div class="col-12">
+                <label class="form-label small">Category</label>
+                <input id="taskCategory" class="form-control" placeholder="Work, Personal, Study">
+              </div>
+              <div class="col-12">
+                <label class="form-label small">Due Date</label>
+                <input id="taskDue" type="date" class="form-control">
+              </div>
+              <div class="col-12 d-grid">
+                <button class="btn btn-primary" type="submit">Add Task</button>
+              </div>
+            </form>
+            <hr>
+            <h6 class="small mb-2">Filters & Search</h6>
+            <div class="mb-2">
+              <input id="searchInput" class="form-control form-control-sm" placeholder="Search title or category">
+            </div>
+            <div class="mb-2 d-flex gap-2 controls-row">
+              <select id="filterCategory" class="form-select form-select-sm">
+                <option value="all">All Categories</option>
+              </select>
+              <select id="filterStatus" class="form-select form-select-sm">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="d-flex gap-2">
+              <button id="clearAllBtn" class="btn btn-outline-danger btn-sm">Clear All</button>
+              <button id="sortBtn" class="btn btn-outline-secondary btn-sm">Sort by due</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks display -->
+      <div class="col-12 col-lg-8">
+        <div class="row mb-2">
+          <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Tasks</h5>
+              <small id="taskCount" class="text-muted">0 tasks</small>
+            </div>
+          </div>
+        </div>
+        <div id="tasksGrid" class="row row-cols-1 row-cols-md-2 g-3"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="editForm">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Task</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="editId">
+            <div class="mb-2">
+              <label class="form-label small">Title</label>
+              <input id="editTitle" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Category</label>
+              <input id="editCategory" class="form-control">
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Due Date</label>
+              <input id="editDue" type="date" class="form-control">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary" type="submit">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS + our script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="javascript.js"></script>
+</body>
+</html>
